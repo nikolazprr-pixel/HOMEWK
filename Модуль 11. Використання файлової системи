@@ -1,0 +1,81 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+int main() {
+    // 1 
+    {
+        ifstream f1("input1.txt");   // исходный файл
+        ofstream f2("output1.txt");  
+        string word;
+        while (f1 >> word) {
+            if (word.size() >= 7) {
+                f2 << word << " ";
+            }
+        }
+        f1.close();
+        f2.close();
+    }
+
+    // 2
+    {
+        ifstream f3("input2.txt");
+        ofstream f4("output2.txt");
+        string line;
+        while (getline(f3, line)) {
+            f4 << line << endl;
+        }
+        f3.close();
+        f4.close();
+    }
+
+    //  3 
+    {
+        ifstream f5("input3.txt");
+        string lines[1000];  // ну вдруг много строк, ограничим 1000
+        int cnt = 0;
+        while (getline(f5, lines[cnt])) {
+            cnt++;
+        }
+        f5.close();
+
+        ofstream f6("output3.txt");
+        for (int i = cnt - 1; i >= 0; i--) {
+            f6 << lines[i] << endl;
+        }
+        f6.close();
+    }
+
+    // 4 
+    {
+        ifstream f7("input4.txt");
+        string arr[1000];
+        int cntt = 0;
+        while (getline(f7, arr[cntt])) {
+            cntt++;
+        }
+        f7.close();
+
+        int lastNoSpace = -1;
+        for (int i = 0; i < cntt; i++) {
+            if (arr[i].find(' ') == string::npos) {
+                lastNoSpace = i;
+            }
+        }
+
+        ofstream f8("output4.txt");
+        for (int i = 0; i < cntt; i++) {
+            f8 << arr[i] << endl;
+            if (i == lastNoSpace) {
+                f8 << "------------" << endl;
+            }
+        }
+        if (lastNoSpace == -1) {
+            f8 << "------------" << endl;
+        }
+        f8.close();
+    }
+
+    return 0;
+}
